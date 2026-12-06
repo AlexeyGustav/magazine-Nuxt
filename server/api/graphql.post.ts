@@ -5,7 +5,6 @@ import { resolvers } from "../graphql/resolvers";
 const schema = buildSchema(typeDefs);
 const rootValue = (resolvers as { Query: Record<string, unknown> }).Query;
 
-// POST /api/graphql с телом { query, variables }
 export default defineEventHandler(async (event) => {
   const body = await readBody<{ query?: string; variables?: Record<string, unknown> }>(event);
 

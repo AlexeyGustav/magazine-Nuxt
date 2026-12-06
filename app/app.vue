@@ -1,6 +1,7 @@
 <template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
+  <!-- <Header /> -->
+  <NuxtPage />
+  <!-- <Footer /> -->
 </template>
+
+<script setup></script>

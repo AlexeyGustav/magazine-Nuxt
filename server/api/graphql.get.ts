@@ -5,7 +5,6 @@ import { resolvers } from "../graphql/resolvers";
 const schema = buildSchema(typeDefs);
 const rootValue = (resolvers as { Query: Record<string, unknown> }).Query;
 
-// GET /api/graphql?query={catalog{categories}} — удобно для браузера
 export default defineEventHandler(async (event) => {
   const q = getQuery(event);
   const query = typeof q.query === "string" ? q.query : undefined;
