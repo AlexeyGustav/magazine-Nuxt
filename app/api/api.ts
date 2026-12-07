@@ -1,11 +1,10 @@
-import type { ProductsApi } from '@/types/types.ts';
-
+import type { ProductsApi } from "~~/shared/types/types";
 
 async function gql<T>(query: string, variables?: Record<string, unknown>): Promise<T> {
-  const res = await fetch('/api/graphql', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables }),
+  const res = await fetch("/api/graphql", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables })
   });
 
   const json = await res.json();

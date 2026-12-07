@@ -1,4 +1,4 @@
-import type { SearchableProduct, Product } from '@/types/types';
+import type { SearchableProduct, Product } from "~~/shared/types/types";
 
 export function filterByPrice(product: Product[], min: number, max: number) {
   return product.filter((p) => p.price >= min && p.price <= max);
@@ -10,5 +10,5 @@ export function matchesSearch(product: SearchableProduct, query: string) {
 }
 
 export function editingPrice(item: number) {
-  return item.toLocaleString('ru-RU')
+  return item.toLocaleString("ru-RU");
 }

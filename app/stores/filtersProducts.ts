@@ -1,41 +1,41 @@
-import { ref, computed } from 'vue';
-import { defineStore } from 'pinia';
-import { getProducts } from '@/api/api.ts';
-import { useSearch } from './search.ts';
-import type { AllProduct, OptionsByApi } from '@/types/types.ts';
+import { ref, computed } from "vue";
+import { defineStore } from "pinia";
+import { getProducts } from "@/api/api.ts";
+import { useSearch } from "./search.ts";
+import type { AllProduct, OptionsByApi } from "~~/shared/types/types.ts";
 
 // Основная логика, где происходят расчёты и какие товары надо вывести
 
-export const useFilters = defineStore('dataFilers', () => {
+export const useFilters = defineStore("dataFilers", () => {
   //Все товары
   const dataProducts = ref<AllProduct[]>([]);
   // Текущее название категории
-  const currencyCategory = ref('Все');
+  const currencyCategory = ref("Все");
   // Значения Range в фильтре цены
   const valueRange = ref(0);
   // Значение метки
   const selectedMarks = ref<string[]>([]);
   // Матерал
   const materialList = ref<OptionsByApi>({
-    label: '',
-    type: 'checkbox',
-    options: [],
+    label: "",
+    type: "checkbox",
+    options: []
   });
   const material = ref<string[]>([]);
   // Все названия категорий
   const titles = ref<string[]>([]);
   // Цвет
   const colorList = ref<OptionsByApi>({
-    label: '',
-    type: 'checkbox',
-    options: [],
+    label: "",
+    type: "checkbox",
+    options: []
   });
   const currentColor = ref<string[]>([]);
   // Стиль
   const styleList = ref<OptionsByApi>({
-    label: '',
-    type: 'checkbox',
-    options: [],
+    label: "",
+    type: "checkbox",
+    options: []
   });
   const currentStyle = ref<string[]>([]);
 
@@ -72,7 +72,7 @@ export const useFilters = defineStore('dataFilers', () => {
     let result = dataProducts.value;
 
     // Категории
-    if (currencyCategory.value !== 'Все') {
+    if (currencyCategory.value !== "Все") {
       result = result.filter((product) => product.title === currencyCategory.value);
     }
 
@@ -93,9 +93,7 @@ export const useFilters = defineStore('dataFilers', () => {
 
     //Метка (у товара метки может не быть — null не совпадёт ни с чем)
     if (selectedMarks.value.length) {
-      result = result.filter(
-        (mark) => mark.additional !== null && selectedMarks.value.includes(mark.additional),
-      );
+      result = result.filter((mark) => mark.additional !== null && selectedMarks.value.includes(mark.additional));
     }
 
     // Материал
@@ -142,6 +140,6 @@ export const useFilters = defineStore('dataFilers', () => {
     minPrice,
     maxPrice,
     error,
-    isLoading,
+    isLoading
   };
 });

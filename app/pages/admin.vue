@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AllProduct } from "@/types/types";
+import type { AllProduct } from "~~/shared/types/types";
 
 type ProductForm = {
   description: string;

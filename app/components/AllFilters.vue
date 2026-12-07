@@ -39,11 +39,11 @@
 </template>
 
 <script setup lang="ts">
-import MarkFilter from './MarkFilter.vue';
-import MaterialFilter from './MaterialFilter.vue';
-import ColorFilter from './ColorFilter.vue';
-import StyleFilter from './StyleFilter.vue';
-import type { OptionsByApi } from '@/types/types.ts';
+import MarkFilter from "./MarkFilter.vue";
+import MaterialFilter from "./MaterialFilter.vue";
+import ColorFilter from "./ColorFilter.vue";
+import StyleFilter from "./StyleFilter.vue";
+import type { OptionsByApi } from "~~/shared/types/types.ts";
 
 interface Props {
   min?: number;
@@ -55,16 +55,16 @@ interface Props {
 }
 
 interface Emits {
-  'update:valueRange': [value: number];
+  "update:valueRange": [value: number];
   clear: [];
 }
 
 defineProps<Props>();
 const emits = defineEmits<Emits>();
-const selectedMarks = defineModel<string[]>('selectedMarks');
-const selectedMaterial = defineModel<string[]>('selectedMaterial');
-const currentColor = defineModel<string[]>('currentColor');
-const currentStyle = defineModel<string[]>('currentStyle');
+const selectedMarks = defineModel<string[]>("selectedMarks");
+const selectedMaterial = defineModel<string[]>("selectedMaterial");
+const currentColor = defineModel<string[]>("currentColor");
+const currentStyle = defineModel<string[]>("currentStyle");
 </script>
 
 <style scoped></style>

@@ -1,14 +1,14 @@
-import { ref, computed } from 'vue';
-import { defineStore } from 'pinia';
-import type { AllProduct, CartPosition, CartRow } from '@/types/types.ts';
-import { useFilters } from './filtersProducts';
+import { ref, computed } from "vue";
+import { defineStore } from "pinia";
+import type { AllProduct, CartPosition, CartRow } from "~~/shared/types/types";
+import { useFilters } from "./filtersProducts";
 
-export const useBasket = defineStore('basket', () => {
+export const useBasket = defineStore("basket", () => {
   const items = ref<CartPosition[]>([]);
   let ws: WebSocket | undefined;
 
   // реализация с socket.io
-  
+
   // socket.on('cart-updated', (newCart: CartPosition[]) => {
   //   items.value = newCart;
   // });
@@ -16,15 +16,14 @@ export const useBasket = defineStore('basket', () => {
     ws = new WebSocket(`ws://${location.host}/ws`);
     ws!.onmessage = (event) => {
       const msg = JSON.parse(event.data);
-      if (msg.type === 'cart-updated') {
+      if (msg.type === "cart-updated") {
         items.value = msg.cart;
       }
-      if (msg.type === 'cart-error') {
-        console.warn('Ошибка корзины:', msg.message);
+      if (msg.type === "cart-error") {
+        console.warn("Ошибка корзины:", msg.message);
       }
     };
   }
-  
 
   const filters = useFilters();
 
@@ -43,35 +42,33 @@ export const useBasket = defineStore('basket', () => {
           text: product.text,
           description: product.description,
           oldPrice: product.oldPrice,
-          newPrice: product.newPrice,
+          newPrice: product.newPrice
         };
       })
       .filter(Boolean) as CartRow[];
   });
 
   // Стоимость товаров в корзине — от обогащённых позиций, там есть price
-  const totalSum = computed(() =>
-    itemsBasket.value.reduce((sum, p) => sum + p.price * p.quantity, 0),
-  );
+  const totalSum = computed(() => itemsBasket.value.reduce((sum, p) => sum + p.price * p.quantity, 0));
 
   // Корзина в хедере
   const headerBasket = computed(() => items.value.length);
 
   // Функциям нужен только id — подходит и позиция корзины, и целый товар из каталога
   function addBasket(item: CartPosition | AllProduct) {
-    ws?.send(JSON.stringify({type:'cart:add', id: item.id}))
+    ws?.send(JSON.stringify({ type: "cart:add", id: item.id }));
   }
 
   function plusCounter(item: CartPosition | AllProduct) {
-    ws?.send(JSON.stringify({type:'cart:plus', id: item.id}))
+    ws?.send(JSON.stringify({ type: "cart:plus", id: item.id }));
   }
 
   function minusCounter(item: CartPosition | AllProduct) {
-    ws?.send(JSON.stringify({type:'cart:minus', id: item.id}))
+    ws?.send(JSON.stringify({ type: "cart:minus", id: item.id }));
   }
 
   function deleteCard(item: CartPosition | AllProduct) {
-    ws?.send(JSON.stringify({type:'cart:remove', id: item.id}))
+    ws?.send(JSON.stringify({ type: "cart:remove", id: item.id }));
   }
 
   // Копия суммы корзины, для окна успеха — фиксируем ДО очистки
@@ -79,7 +76,7 @@ export const useBasket = defineStore('basket', () => {
 
   function clearBasket() {
     lastOrder.value = totalSum.value;
-    ws?.send(JSON.stringify({type:'cart:clear'}))
+    ws?.send(JSON.stringify({ type: "cart:clear" }));
   }
 
   return {
@@ -92,6 +89,6 @@ export const useBasket = defineStore('basket', () => {
     deleteCard,
     totalSum,
     clearBasket,
-    lastOrder,
+    lastOrder
   };
 });
