@@ -29,7 +29,7 @@
         <span class="logo-text"><b>МАМИН</b>&nbsp;САД</span>
       </a>
 
-      <NuxtLink to="/main" class="back-btn" aria-label="Вернуться в каталог">
+      <NuxtLink to="/" class="back-btn" aria-label="Вернуться в каталог">
         <svg
           width="16"
           height="16"
