@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@nuxt/ui": "^4.13.1",
     "@pinia/nuxt": "^1.0.3",
     "graphql": "^17.1.0",
     "nuxt": "^4.7.1",

@@ -2,8 +2,8 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@pinia/nuxt'],
-  css: ['~/style/style.css'],
+  modules: ['@pinia/nuxt', '@nuxt/ui'],
+  css: ['~/style/style.css', '~/style/tailwind.css'],
   nitro: {
     experimental: { websocket: true },
   },

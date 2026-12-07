@@ -1,7 +1,7 @@
 <template>
-  <!-- <Header /> -->
-  <NuxtPage />
-  <!-- <Footer /> -->
+  <UApp>
+    <NuxtPage />
+  </UApp>
 </template>
 
 <script setup></script>
