@@ -54,17 +54,3 @@ export type CartPosition = Pick<CartItem, 'id' | 'quantity'>;
 
 export type CartRow = CartPosition &
   Pick<AllProduct, 'price' | 'img' | 'title' | 'text' | 'description' | 'oldPrice' | 'newPrice'>;
-
-  // Регистрация: собрать все ошибки формы одним вызовом
-export interface RegistrationErrors {
-  name: string;
-  email: string;
-  password: string;
-  confirm: string;
-}
-
-// Вход: собрать ошибки одним вызовом
-export interface LoginErrors {
-  email: string;
-  password: string;
-}
