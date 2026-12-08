@@ -55,7 +55,7 @@
         />
       </form>
 
-      <a class="account-btn" href="#" aria-label="Личный кабинет">
+      <NuxtLink to="/authorization" class="account-btn" aria-label="Личный кабинет">
         <svg
           width="16"
           height="16"
@@ -70,7 +70,7 @@
           <circle cx="12" cy="7" r="4" />
         </svg>
         <span class="account-text">Войти</span>
-      </a>
+      </NuxtLink>
 
       <NuxtLink to="/basket" class="cart-btn">
         <svg

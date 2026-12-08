@@ -4,7 +4,6 @@
       :title="isRegister ? 'Регистрация' : 'Вход'"
       :description="isRegister ? 'Создайте аккаунт' : 'Введите имя и пароль для входа в аккаунт'"
       icon="i-lucide-user"
-      :providers="providers"
       :fields="isRegister ? registerFields : loginFields"
       :submit="{ label: isRegister ? 'Зарегистрироваться' : 'Войти', size: 'xl', class: 'h-12' }"
       :separator="{
@@ -14,7 +13,6 @@
         form: 'flex flex-col gap-3',
         input: '[&_input]:h-12',
         password: '[&_input]:h-12',
-        providers: 'flex flex-col gap-3'
       }"
       class="max-w-md"
     >
@@ -33,26 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import type { ButtonProps, AuthFormField } from "@nuxt/ui";
+import type { AuthFormField } from "@nuxt/ui";
 
-const providers = ref<ButtonProps[]>([
-  {
-    label: "Google",
-    icon: "i-simple-icons-google",
-    size: "xl",
-    class: "h-12",
-    color: "neutral",
-    variant: "subtle"
-  },
-  {
-    label: "GitHub",
-    icon: "i-simple-icons-github",
-    size: "xl",
-    class: "h-12",
-    color: "neutral",
-    variant: "subtle"
-  }
-]);
 const isRegister = ref(false);
 const loginFields = ref<AuthFormField[]>([
   {
