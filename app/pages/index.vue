@@ -31,7 +31,7 @@
             v-for="product in filters.filteredProducts"
             :key="product.id"
             :product="product"
-            @update:model-value="basket.addBasket($event)"
+            @update:model-value="handleAddToBasket($event)"
             :basket="basket.itemsBasket"
             @decrease="basket.minusCounter($event)"
             @increase="basket.plusCounter($event)"
@@ -57,6 +57,8 @@ const basket = useBasket();
 const search = useSearch();
 // Товары
 const filters = useFilters();
+// Логин
+const { loggedIn } = useUserSession();
 
 // Кнопка сбросить
 function clearFilters() {
@@ -70,4 +72,13 @@ function clearFilters() {
 
 // Компонет смонторован
 onMounted(() => filters.fetchProducts());
+
+async function handleAddToBasket(product: Parameters<typeof basket.addBasket>[0]) {
+  if (!loggedIn.value) {
+    await navigateTo("/authorization");
+    return;
+  }
+
+  basket.addBasket(product);
+}
 </script>

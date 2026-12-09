@@ -55,7 +55,43 @@
         />
       </form>
 
-      <NuxtLink to="/authorization" class="account-btn" aria-label="Личный кабинет">
+        <!-- Если пользователь вошёл -->
+        <div v-if="loggedIn" class="flex items-center gap-1">
+        <!-- Кнопка перехода в админку (видна только админу) -->
+        <NuxtLink
+          v-if="(user as any)?.role === 'admin'"
+          to="/admin"
+          class="account-btn"
+        >
+          Админка
+        </NuxtLink>
+
+        <!-- Кнопка с логином и вопросом о выходе -->
+        <button
+          type="button"
+          class="account-btn cursor-pointer"
+          aria-label="Выйти из аккаунта"
+          @click="handleLogout"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="account-text">( {{ (user as any)?.email || (user as any)?.name }} надо выйти? )</span>
+        </button>
+      </div>
+
+      <!-- Если гость -->
+      <NuxtLink v-else to="/authorization" class="account-btn" aria-label="Личный кабинет">
         <svg
           width="16"
           height="16"
@@ -100,6 +136,14 @@ import { useSearch } from '../stores/search.ts';
 
 const basket = useBasket();
 const search = useSearch();
+
+const { loggedIn, user, clear } = useUserSession();
+
+async function handleLogout() {
+  await clear();
+  await navigateTo("/authorization");
+}
+
 </script>
 
 <style scoped></style>

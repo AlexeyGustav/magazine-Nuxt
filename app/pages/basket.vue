@@ -103,10 +103,20 @@
 </template>
 
 <script setup lang="ts">
-
 import { useBasket } from '../stores/basket.ts';
-
 import { editingPrice } from '@/utils/filters.ts';
+
+definePageMeta({
+  middleware: [
+    () => {
+      const { loggedIn } = useUserSession();
+      if (!loggedIn.value) {
+        return navigateTo("/authorization");
+      }
+    }
+  ]
+});
+
 
 const basket = useBasket();
 

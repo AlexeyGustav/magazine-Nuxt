@@ -4,6 +4,15 @@ import type { Product } from "../../../graphql/types";
 type ProductUpdates = Partial<Pick<Product, "title" | "description" | "text" | "price" | "newPrice" | "material" | "color" | "style" | "additional">>;
 
 export default defineEventHandler(async (event) => {
+  const session = await getUserSession(event)
+
+  if (!session.user || (session.user as { role?: string }).role !== 'admin') {
+    throw createError({
+      statusCode: 403,
+      statusMessage: 'Доступ запрещён: требуются права администратора',
+    });
+  }
+
   const id = Number(getRouterParam(event, "id"));
   const product = catalog.products.find((item) => item.id === id);
 

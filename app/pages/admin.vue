@@ -95,6 +95,17 @@
 <script setup lang="ts">
 import type { AllProduct } from "~~/shared/types/types";
 
+definePageMeta({
+  middleware: [
+    () => {
+      const { user } = useUserSession();
+      if ((user.value as { role?: string })?.role !== 'admin') {
+        return navigateTo('/authorization');
+      }
+    }
+  ]
+});
+
 type ProductForm = {
   description: string;
   price: number;

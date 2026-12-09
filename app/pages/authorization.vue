@@ -15,6 +15,7 @@
         password: '[&_input]:h-12',
       }"
       class="max-w-md"
+      @submit="onSubmit"
     >
       <template #footer>
         <UButton
@@ -28,10 +29,14 @@
       </template>
     </UAuthForm>
   </div>
+  <UToaster />
 </template>
 
 <script setup lang="ts">
 import type { AuthFormField } from "@nuxt/ui";
+
+const toast = useToast();
+const { user, fetch: refreshSession } = useUserSession();
 
 const isRegister = ref(false);
 const loginFields = ref<AuthFormField[]>([
@@ -74,4 +79,61 @@ const registerFields = ref<AuthFormField[]>([
     size: "xl"
   }
 ]);
+
+async function onSubmit(event: any) {
+  const data = event?.data ?? event;
+
+  try {
+    if (isRegister.value) {
+      if (data.password !== data.confirmPassword) {
+        toast.add({
+          title: "Ошибка",
+          description: "Пароли не совпадают",
+          color: "error"
+        });
+        return;
+      }
+
+      await $fetch("/api/auth/register", {
+        method: "POST",
+        body: {
+          name: data.name,
+          email: data.email,
+          password: data.password
+        }
+      });
+    } else {
+      await $fetch("/api/auth/login", {
+        method: "POST",
+        body: {
+          email: data.email,
+          password: data.password
+        }
+      });
+    }
+
+    // ─── После успешного входа или регистрации ───
+    // 1. Обновляем сессию на клиенте, чтобы приложение знало, кто вошёл:
+    await refreshSession();
+
+    toast.add({
+      title: isRegister.value ? "Регистрация успешна" : "Успешный вход",
+      color: "success"
+    });
+
+    if ((user.value as { role?: string })?.role === "admin") {
+      await navigateTo("/admin");
+    } else {
+      await navigateTo("/");
+    }
+  } catch (error: any) {
+    // Если сервер вернул 400, 401 или 409 — показываем ошибку в toast:
+    toast.add({
+      title: "Ошибка",
+      description: error.data?.statusMessage || error.message || "Не удалось выполнить запрос",
+      color: "error"
+    });
+  }
+}
+
 </script>
