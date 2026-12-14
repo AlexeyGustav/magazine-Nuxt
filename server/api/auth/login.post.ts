@@ -1,15 +1,28 @@
+import { z } from 'zod'
+
+const loginSchema = z.object({
+  email: z
+    .string({ error: 'Email обязателен' })
+    .trim()
+    .toLowerCase()
+    .pipe(z.email('Некорректный формат email')),
+  password: z
+    .string({ error: 'Пароль обязателен' })
+    .min(1, { error: 'Пароль не может быть пустым' }),
+})
+
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
 
-  const email = typeof body?.email === 'string' ? body.email.trim() : ''
-  const password = typeof body?.password === 'string' && body.password.length > 0 ? body.password : ''
-
-  if (!email || !password) {
+  const result = loginSchema.safeParse(body)
+  if (!result.success) {
     throw createError({
       statusCode: 400,
-      statusMessage: 'Email и пароль обязательны и должны быть непустыми строками',
+      statusMessage: result.error.issues[0]?.message ?? 'Ошибка валидации',
     })
   }
+
+  const { email, password } = result.data
 
   const user = await getUserByEmail(email)
 

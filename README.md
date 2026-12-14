@@ -10,9 +10,9 @@
    cd magazine-Nuxt
    ```
 
-2. Скопируйте файл окружения и заполните переменные по примеру .env.example:
+2. Скопируйте файл окружения и заполните переменные .env:
    ```bash
-   cp .env
+   cp .env.example .env
    ```
 
 3. Установите зависимости и запустите проект:
@@ -43,6 +43,8 @@
 ```text
 ├── app/            # Клиентское приложение: страницы, компоненты, сторы, стили
 ├── server/         # Nitro: GraphQL, REST (auth/admin), WebSocket-корзина
+│   ├── utils/      # cart.ts, userStore.ts, requireAdmin.ts (проверка роли admin)
+│   └── ...
 ├── shared/         # Общие типы клиента и сервера
 ├── public/         # Статика (favicon, robots.txt)
 ├── nuxt.config.ts  # Конфигурация Nuxt
