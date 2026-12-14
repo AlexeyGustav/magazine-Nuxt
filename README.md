@@ -1,75 +1,51 @@
-# Nuxt Minimal Starter
+# magazine-Nuxt
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Учебный интернет-магазин на Nuxt 4: каталог с фильтрами, корзина в реальном времени, авторизация, оформление заказа и админ-панель.
 
-## Setup
+## Быстрый старт
 
-Make sure to install dependencies:
+1. Клонируйте репозиторий:
+   ```bash
+   git clone https://github.com/AlexeyGustav/magazine-Nuxt.git
+   cd magazine-Nuxt
+   ```
 
-```bash
-# npm
-npm install
+2. Скопируйте файл окружения и заполните переменные по примеру .env.example:
+   ```bash
+   cp .env
+   ```
 
-# pnpm
-pnpm install
+3. Установите зависимости и запустите проект:
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-# yarn
-yarn install
+Приложение откроется по адресу `http://localhost:3000`.
 
-# bun
-bun install
+## Переменные окружения
+
+| Переменная | Обязательная | Описание |
+| :--- | :---: | :--- |
+| `NUXT_APP_SECRET` | Да | Ключ шифрования сессионной cookie |
+| `NUXT_ADMIN_EMAIL` | Да | Email администратора (создаётся на старте сервера) |
+| `NUXT_ADMIN_PASSWORD` | Да | Пароль администратора |
+
+## Полезные команды
+
+- `npm run dev` — запуск в режиме разработки на `http://localhost:3000`
+- `npm run build` — сборка продакшен-версии
+- `npm run preview` — локальный просмотр продакшен-сборки
+- `npm run test` — прогон юнит-тестов (пока тестов нет)
+
+## Структура проекта
+
+```text
+├── app/            # Клиентское приложение: страницы, компоненты, сторы, стили
+├── server/         # Nitro: GraphQL, REST (auth/admin), WebSocket-корзина
+├── shared/         # Общие типы клиента и сервера
+├── public/         # Статика (favicon, robots.txt)
+├── nuxt.config.ts  # Конфигурация Nuxt
+├── .env.example    # Пример конфигурации окружения
+└── README.md       # Обзор и инструкция по запуску
 ```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
