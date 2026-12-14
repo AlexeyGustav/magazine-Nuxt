@@ -39,10 +39,6 @@
 </template>
 
 <script setup lang="ts">
-import MarkFilter from "./MarkFilter.vue";
-import MaterialFilter from "./MaterialFilter.vue";
-import ColorFilter from "./ColorFilter.vue";
-import StyleFilter from "./StyleFilter.vue";
 import type { OptionsByApi } from "~~/shared/types/types.ts";
 
 interface Props {
